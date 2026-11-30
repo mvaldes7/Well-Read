@@ -42,8 +42,6 @@ jobs:
     name: remind
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # Forks never get secrets; only same-repo PRs run the check.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -52,8 +50,13 @@ jobs:
           node-version: 24
           cache: pnpm
       - name: Install
+        if: github.event_name != 'pull_request'
         run: pnpm install --frozen-lockfile --prod
+      - name: Validate sender syntax (no credentials)
+        if: github.event_name == 'pull_request'
+        run: node --check scripts/send-lesson-reminders.mjs
       - name: Connectivity check (no claim, no push)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
         env:
           LESSON_REMINDER_DB_URL: ${{ secrets.LESSON_REMINDER_DB_URL }}
           WELL_READ_LESSON_REMINDERS: ${{ vars.WELL_READ_LESSON_REMINDERS }}
@@ -62,7 +65,7 @@ jobs:
           VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
         run: node scripts/send-lesson-reminders.mjs --check
       - name: Send reminders
-        if: github.event_name == 'schedule' || inputs.mode == 'send'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.mode == 'send')
         env:
           LESSON_REMINDER_DB_URL: ${{ secrets.LESSON_REMINDER_DB_URL }}
           WELL_READ_LESSON_REMINDERS: ${{ vars.WELL_READ_LESSON_REMINDERS }}
