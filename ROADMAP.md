@@ -86,6 +86,8 @@ Approved plan: `docs/plans/dig-deeper-quizzes.md`. Credit is day streaks only; m
 
 ## In progress
 
+- **Agent rules: roadmap and deploy log after a work item ships** (in review, this PR): adds the "After a work item ships: roadmap and deploy log" checklist to `AGENTS.md` and a pointer in `CLAUDE.md`, so agents keep `ROADMAP.md` statuses current and log each merge-to-main production release here. Mike: "yes" (to adding the same rules to the other app repos; relayed by Product Lead). Docs only.
+
 - Dig deeper quizzes 4/4: streak credit ([#68](https://github.com/mvaldes7/Well-Read/pull/68), in review). #67 is merged and the migration is applied; this PR logs Dig deeper submissions toward day streaks.
 - UI PR 1, mobile tap targets and sticky-bar focus ([#71](https://github.com/mvaldes7/Well-Read/pull/71)); see "UI audit plan" below.
 - Reminder workflow security ([#72](https://github.com/mvaldes7/Well-Read/pull/72), in review): pull requests that touch the reminder sender get a syntax-only check with no reminder credentials, and credentialed connectivity checks and sends run only on scheduled runs or manual dispatches on `main`.
