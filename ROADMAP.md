@@ -88,6 +88,7 @@ Approved plan: `docs/plans/dig-deeper-quizzes.md`. Credit is day streaks only; m
 
 - Dig deeper quizzes 4/4: streak credit ([#68](https://github.com/mvaldes7/Well-Read/pull/68), in review). #67 is merged and the migration is applied; this PR logs Dig deeper submissions toward day streaks.
 - UI PR 1, mobile tap targets and sticky-bar focus ([#71](https://github.com/mvaldes7/Well-Read/pull/71)); see "UI audit plan" below.
+- Reminder workflow security ([#72](https://github.com/mvaldes7/Well-Read/pull/72), in review): pull requests that touch the reminder sender get a syntax-only check with no reminder credentials, and credentialed connectivity checks and sends run only on scheduled runs or manual dispatches on `main`.
 - Owner review of pending AI lessons in `/review`: approve the Meiji Restoration lesson (`gen_2bf3df36d29b`) if it reads well, and reject the Louisiana Purchase test lesson (`gen_b31e9fc6253f`). Waiting on Mike.
 
 ## UI audit plan (Nov 27, 2026)
