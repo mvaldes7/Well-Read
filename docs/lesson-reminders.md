@@ -88,12 +88,14 @@ tight band around the window would never start inside it. Spreading hourly slots
 in the UTC day means a delayed start can still land shortly after 2 PM Pacific. The first
 in-window run sends; later runs that day are no-ops because each user's claim is per
 Pacific day. UTC day rollover is fine: claim keys use the Los Angeles date. A 3 AM Pacific
-start must do nothing, so it cannot consume the new day's claim. Every run first does
-`node scripts/send-lesson-reminders.mjs --check`, which connects with the sender role and
-runs one read-only query (no claim, no push, no window requirement). Scheduled runs then
-send only if they are still inside the window. Manual runs (`workflow_dispatch`) default
-to `check`; pick `send` for a real run (the window still applies). PRs touching the sender
-run the check only. Accepted notifications may be held for up to four hours (Web Push TTL
+start must do nothing, so it cannot consume the new day's claim. Scheduled runs and manual
+runs dispatched on `main` first do `node scripts/send-lesson-reminders.mjs --check`, which
+connects with the sender role and runs one read-only query (no claim, no push, no window
+requirement). Scheduled runs then send only if they are still inside the window. Manual
+runs (`workflow_dispatch`) default to `check`; pick `send` for a real run (the window still
+applies). Runs dispatched from other branches do not use credentials. PRs touching the sender
+run a syntax-only check without credentials; CI runs the full test suite. Accepted notifications
+may be held for up to four hours (Web Push TTL
 14400 seconds). There is no public cron endpoint or cron auth secret.
 
 Repository secrets: `LESSON_REMINDER_DB_URL` (Supabase IPv4 session pooler, port 5432, sender

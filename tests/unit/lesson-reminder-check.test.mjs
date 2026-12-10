@@ -29,7 +29,7 @@ test("scheduled workflow: hourly 11-23 and 0-2 UTC, check-only on PRs, flag from
   assert.match(wf, /cron: "0 11-23,0-2 \* \* \*"/);
   assert.doesNotMatch(wf, /\*\/15/);
   assert.match(wf, /WELL_READ_LESSON_REMINDERS: \$\{\{ vars\.WELL_READ_LESSON_REMINDERS \}\}/);
-  assert.match(wf, /github\.event_name == 'schedule' \|\| inputs\.mode == 'send'/);
+  assert.match(wf, /github\.event_name == 'schedule' \|\| \(github\.event_name == 'workflow_dispatch' && github\.ref == 'refs\/heads\/main' && inputs\.mode == 'send'\)/);
   assert.doesNotMatch(wf, /DATABASE_URL: /);
 });
 
