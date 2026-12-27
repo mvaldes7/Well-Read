@@ -673,3 +673,74 @@ main.narrow, .narrow { max-width: var(--measure); margin-left: auto; margin-righ
 .reminder-switch { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
 .reminder-switch input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
 .reminder-switch:has(input:disabled) { cursor: not-allowed; }
+
+/* ---------- UI PR 2: quiz and form flow ---------- */
+.quiz-result .score:focus-visible, .quiz-form legend:focus-visible, .report-done:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 2px; }
+.quiz-form .quiz-question-error { clear: both; margin: 0 0 12px; font-size: 14px; font-weight: 600; }
+.quiz-form fieldset[aria-invalid="true"] .opts label { border-color: var(--error); }
+
+/* Pending buttons keep their label; the global reduced-motion rule leaves a static ring. */
+.btn[aria-busy="true"]::before, .dig-choice[aria-busy="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.6em;
+  vertical-align: -0.125em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: pending-spin 0.8s linear infinite;
+}
+@keyframes pending-spin { to { transform: rotate(360deg); } }
+
+.skeleton, .skeleton * { color: transparent !important; user-select: none; pointer-events: none; }
+.skeleton .stat, .skeleton .subject, .skeleton .chart-card, .skeleton .mastery-card, .skeleton .medal, .skeleton .rl-item,
+.skeleton .skeleton-input, .skeleton .skeleton-option, .skeleton .btn, .skeleton .rl-btn {
+  background: var(--locked-bg);
+  box-shadow: none;
+}
+.skeleton .mastery-dot, .skeleton .medallion, .skeleton .tier-pip { background: var(--line); box-shadow: none; }
+.skeleton .subject-bar { background: var(--line); border-color: transparent; }
+.skeleton-cta { display: inline-flex; align-items: center; min-height: 24px; }
+.skeleton-input { display: block; min-height: 48px; width: 100%; border: 1px solid var(--edge); border-radius: 2px; }
+.skeleton-label { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; }
+.skeleton-auth-label { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; margin-top: 10px; }
+.skeleton .auth-form .btn { display: block; text-align: center; }
+.skeleton .rl-add { display: flex; align-items: center; justify-content: center; }
+.skeleton-option { display: block; min-height: 54px; border: 1px solid var(--line); }
+.skeleton-spine { display: block; width: 64px; height: 260px; background: var(--char-line); border-radius: 2px 2px 0 0; }
+.skeleton-toggle { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding: 8px 16px; }
+.skeleton-status { width: 60%; min-height: 1.6em; margin-left: auto; margin-right: auto; background: var(--locked-bg); border-radius: 2px; }
+.lesson .status { min-height: 1.6em; }
+@media (max-width: 820px) {
+  .skeleton-cta { min-height: 44px; }
+  .skeleton-toggle { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+.load-error > p { margin: 0; }
+.recovery-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 8px; margin-top: 4px; color: var(--ink); font-weight: 600; text-decoration: underline; }
+.recovery-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.topic-mastery.load-error { gap: 8px; }
+
+.report-form label { display: flex; flex-direction: column; gap: 6px; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sub); }
+.report-form textarea {
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: normal;
+  text-transform: none;
+  width: 100%;
+  min-height: 96px;
+  padding: 12px 14px;
+  border: 1px solid var(--edge);
+  background: var(--option);
+  color: var(--ink);
+  border-radius: 2px;
+  box-shadow: inset 0 1px 2px rgba(30, 25, 15, 0.12);
+  resize: vertical;
+}
+.report-form textarea:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-color: var(--ink); }
+.report-form .error { margin: 0; }
+.report-form .btn { justify-self: start; max-width: 100%; }
+.report-done { margin-top: 24px; }

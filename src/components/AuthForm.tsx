@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
+import { useFirstErrorFocus } from "./useFormFlow";
 import { useSearchParams } from "next/navigation";
 import type { AuthFormState } from "@/lib/auth/actions";
 import NameFields from "@/components/NameFields";
@@ -14,6 +15,7 @@ interface Props {
 
 export default function AuthForm({ mode, action }: Props) {
   const [state, formAction, pending] = useActionState(action, {});
+  const formRef = useFirstErrorFocus(state);
   const params = useSearchParams();
   const next = params.get("next") ?? "";
   const isSignIn = mode === "signin";
@@ -28,7 +30,7 @@ export default function AuthForm({ mode, action }: Props) {
   }
 
   return (
-    <form action={formAction} className="auth-form">
+    <form ref={formRef} action={formAction} className="auth-form">
       {(state.error ?? linkError) && (
         <p role="alert" className="error">
           {state.error ?? linkError}
@@ -48,6 +50,8 @@ export default function AuthForm({ mode, action }: Props) {
         name="email"
         type="email"
         autoComplete="email"
+        spellCheck={false}
+        autoCapitalize="none"
         required
         defaultValue={state.email ?? ""}
       />
@@ -59,8 +63,8 @@ export default function AuthForm({ mode, action }: Props) {
         autoComplete={isSignIn ? "current-password" : "new-password"}
         required
       />
-      <button type="submit" className="btn" disabled={pending}>
-        {pending ? "Please wait…" : isSignIn ? "Sign in" : "Create account"}
+      <button type="submit" className="btn" disabled={pending} aria-busy={pending || undefined}>
+        {isSignIn ? "Sign in" : "Create account"}
       </button>
     </form>
   );

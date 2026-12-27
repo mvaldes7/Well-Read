@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { AuthSkeleton } from "@/components/Skeletons";
 import PasswordForm from "@/components/PasswordForm";
 import { resetPassword } from "@/lib/auth/reset-actions";
 import { FORGOT_PATH, RESET_MESSAGES, isRecoverySession } from "@/lib/auth/reset.mjs";
@@ -40,7 +41,7 @@ export default function ResetPage({ searchParams }: { searchParams: Promise<{ er
       <div className="quiz-frame">
         <p className="eyebrow center">Members</p>
         <h1 id="reset-heading">New password</h1>
-        <Suspense fallback={<p className="muted">Loading…</p>}>
+        <Suspense fallback={<AuthSkeleton mode="reset" />}>
           <ResetBody searchParams={searchParams} />
         </Suspense>
       </div>

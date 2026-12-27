@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { ReadingListSkeleton } from "@/components/Skeletons";
+import LoadError from "@/components/LoadError";
 import ReadingListAddForm from "@/components/ReadingListAddForm";
 import ReadingListItem from "@/components/ReadingListItem";
 import { getMyReadingList } from "@/lib/reading-list/data";
@@ -18,7 +20,7 @@ export default function ReadingListPage() {
         <p>Track books, articles, poems, essays — anything you want to explore.</p>
         <hr className="rule" />
       </header>
-      <Suspense fallback={<p className="empty-shelf muted">Loading your reading list…</p>}>
+      <Suspense fallback={<ReadingListSkeleton />}>
         <ReadingListBody />
       </Suspense>
     </>
@@ -27,7 +29,7 @@ export default function ReadingListPage() {
 
 async function ReadingListBody() {
   const list = await getMyReadingList();
-  if (list.status === "error") return <p role="alert" className="empty-shelf error">{MESSAGES.loadFailed}</p>;
+  if (list.status === "error") return <LoadError href="/reading-list">{MESSAGES.loadFailed}</LoadError>;
   if (list.status === "signedOut") {
     return (
       <p className="empty-shelf">
@@ -40,6 +42,7 @@ async function ReadingListBody() {
       <div className="rl-unavailable" role="status">
         <p className="rl-unavailable-title">{MESSAGES.unavailable}</p>
         <p className="muted">The reading list is being set up. Check back soon.</p>
+        <a className="recovery-link" href="/reading-list">Try again</a>
       </div>
     );
   }

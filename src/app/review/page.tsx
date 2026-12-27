@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { ReviewSkeleton } from "@/components/Skeletons";
+import LoadError from "@/components/LoadError";
 import ReviewActions from "@/components/ReviewActions";
 import ReviewCard, { type QueueRow } from "@/components/ReviewCard";
 import { getLessonById } from "@/content";
@@ -20,7 +22,7 @@ const FILTER_LABELS = { all: "All", pending: "Pending", flagged: "Flagged", repo
 export default function ReviewPage({ searchParams }: PageProps<"/review">) {
   return (
     <article className="lesson review">
-      <Suspense fallback={<p className="muted">Loading review queue…</p>}>
+      <Suspense fallback={<ReviewSkeleton />}>
         <ReviewBody searchParams={searchParams} />
       </Suspense>
     </article>
@@ -43,7 +45,7 @@ async function ReviewBody({ searchParams }: { searchParams: PageProps<"/review">
     db: { reviewQueue },
   });
   if (r.status === "hidden") notFound();
-  if (r.status !== "ok") return <p role="alert" className="error">The review queue is unavailable right now.</p>;
+  if (r.status !== "ok") return <LoadError href={filter === "all" ? "/review" : `/review?filter=${encodeURIComponent(filter)}`} className="error">The review queue is unavailable right now.</LoadError>;
   const all = r.rows as QueueRow[];
   const rows = filterQueue(all, filter) as QueueRow[];
   const counts = queueCounts(all);

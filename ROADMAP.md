@@ -83,18 +83,28 @@ Approved plan: `docs/plans/dig-deeper-quizzes.md`. Credit is day streaks only; m
 - Quiz quality guards ([#64](https://github.com/mvaldes7/Well-Read/pull/64), Nov 18).
 - Quiz on `/dig` with server-side grading; the app works without the progress migration ([#65](https://github.com/mvaldes7/Well-Read/pull/65), Nov 18).
 - Progress migration ([#67](https://github.com/mvaldes7/Well-Read/pull/67), merged as [`063cce8`](https://github.com/mvaldes7/Well-Read/commit/063cce86fa69d0a2432b65bd5b231ba9f82c7ace), Nov 27). Applied to the Well-Read project on Nov 27, 2026 (3:25 PM PT) and recorded as version `20261127232541`; the repo file remains `20261119063000_dig_quiz_progress.sql` (the same naming drift as earlier migrations). See `supabase/README.md`.
+  - Release: [#67](https://github.com/mvaldes7/Well-Read/pull/67), merged as [`063cce8`](https://github.com/mvaldes7/Well-Read/commit/063cce86fa69d0a2432b65bd5b231ba9f82c7ace); Vercel production deployment [dpl_GnJCbExzT8LyivapswGbQa1rsZUZ](https://well-read-r5he8kffw-michaelvaldes07-8585.vercel.app) Ready Nov 27, 2026, 3:10 PM PT. Verbatim merge approval not recorded here.
 
-### Agent workflow (Dec 19, 2026)
+- Dig deeper quizzes 4/4: streak credit ([#68](https://github.com/mvaldes7/Well-Read/pull/68), Done). #67 is merged and the migration is applied; this change logs Dig deeper submissions toward day streaks.
+  - Release: [#68](https://github.com/mvaldes7/Well-Read/pull/68), merged as [`c6bfedd`](https://github.com/mvaldes7/Well-Read/commit/c6bfedd7baecf718b7521a5ab54dafbc0509afcc); Vercel production deployment [dpl_J8GCAhkK7tvVnY7y1fy8CNnqayYc](https://well-read-dn7d3uzsw-michaelvaldes07-8585.vercel.app) Ready Nov 27, 2026, 3:41 PM PT. Verbatim merge approval not recorded here.
 
-- **Single-PR roadmap and deploy-log workflow** (Done, this PR): updates the "After a work item ships: roadmap and deploy log" checklist in `AGENTS.md`. Completed items are marked Done directly in the feature PR's `ROADMAP.md`, instead of "in review" followed by a second PR, so merging syncs Plane to Done. Release-log entries are folded into the next regular PR instead of a standalone docs-only PR after every release, and no second follow-up PR is opened just to flip statuses or log a release. Mike: "just go ahead and create a PR to update all the projects now" (Dec 19, 2026, relayed by Product Lead). Docs only.
+### Agent workflow (Dec 10-19, 2026)
+
+- **Agent rules: roadmap and deploy log after a work item ships** (Done, [#73](https://github.com/mvaldes7/Well-Read/pull/73)): adds the "After a work item ships: roadmap and deploy log" checklist to `AGENTS.md` and a pointer in `CLAUDE.md`, so agents keep `ROADMAP.md` statuses current and log each merge-to-main production release here. Mike: "yes" (to adding the same rules to the other app repos; relayed by Product Lead). Docs only.
+  - Release: [#73](https://github.com/mvaldes7/Well-Read/pull/73), merged as [`0377fe5`](https://github.com/mvaldes7/Well-Read/commit/0377fe51ea07fd640ae9db492ba4d4429e2efca3); Vercel production deployment [dpl_3ZdQA7yNnRDmA2y19yLL8R38ed67](https://well-read-jaz62wtn8-michaelvaldes07-8585.vercel.app) Ready Dec 10, 2026, 9:01 AM PT. Verbatim merge approval not recorded here.
+- **Single-PR roadmap and deploy-log workflow** (Done, [#74](https://github.com/mvaldes7/Well-Read/pull/74)): updates the "After a work item ships: roadmap and deploy log" checklist in `AGENTS.md`. Completed items are marked Done directly in the feature PR's `ROADMAP.md`, instead of "in review" followed by a second PR, so merging syncs Plane to Done. Release-log entries are folded into the next regular PR instead of a standalone docs-only PR after every release, and no second follow-up PR is opened just to flip statuses or log a release. Mike: "just go ahead and create a PR to update all the projects now" (Dec 19, 2026, relayed by Product Lead). Docs only.
+  - Release: [#74](https://github.com/mvaldes7/Well-Read/pull/74), merged as [`c8173e8`](https://github.com/mvaldes7/Well-Read/commit/c8173e8e476709f6022957a026bc457ec6c2e826); Vercel production deployment [dpl_34GZuesyZFSGBfS4MBFdC4Y6Cjq5](https://well-read-qr149vphl-michaelvaldes07-8585.vercel.app) Ready Dec 19, 2026, 11:40 PM PT. Verbatim merge approval not recorded here.
+
+### UI audit, security and reminders (Nov 27 - Dec 27, 2026)
+
+- **UI PR 1: mobile tap targets and sticky-bar focus** (Done, [#71](https://github.com/mvaldes7/Well-Read/pull/71)): H1-H4, L1, L6, L13; see "UI audit plan" below.
+  - Release: [#71](https://github.com/mvaldes7/Well-Read/pull/71), merged as [`9b6bac3`](https://github.com/mvaldes7/Well-Read/commit/9b6bac394b09372c70f7a310e466e1b42d2dcbaa); Vercel production deployment [dpl_CLhvkREV6fe951RyMSQQSLpaLFtR](https://well-read-9lbzzclp0-michaelvaldes07-8585.vercel.app) Ready Nov 27, 2026, 12:03 PM PT. Verbatim merge approval not recorded here.
+- Reminder workflow security ([#72](https://github.com/mvaldes7/Well-Read/pull/72), Done): pull requests that touch the reminder sender get a syntax-only check with no reminder credentials, and credentialed connectivity checks and sends run only on scheduled runs or manual dispatches on `main`.
+  - Release: [#72](https://github.com/mvaldes7/Well-Read/pull/72), merged as [`4091c00`](https://github.com/mvaldes7/Well-Read/commit/4091c00d1de08178a3ca5500300fbb3983ae5d94); Vercel production deployment [dpl_AMV1dgLLWVJPJMcAzVj6fRgF94AH](https://well-read-inybpdnr7-michaelvaldes07-8585.vercel.app) Ready Dec 10, 2026, 7:39 AM PT. Verbatim merge approval not recorded here.
+- **UI PR 2: quiz and form flow** (Done, this PR): H5, M2, M3, M4, M5, M6, M9; see "UI audit plan" below. Mike: "But yeah have @Builder do that work for well read" (Dec 27, 2026, relayed by Product Lead).
 
 ## In progress
 
-- **Agent rules: roadmap and deploy log after a work item ships** (in review, this PR): adds the "After a work item ships: roadmap and deploy log" checklist to `AGENTS.md` and a pointer in `CLAUDE.md`, so agents keep `ROADMAP.md` statuses current and log each merge-to-main production release here. Mike: "yes" (to adding the same rules to the other app repos; relayed by Product Lead). Docs only.
-
-- Dig deeper quizzes 4/4: streak credit ([#68](https://github.com/mvaldes7/Well-Read/pull/68), in review). #67 is merged and the migration is applied; this PR logs Dig deeper submissions toward day streaks.
-- UI PR 1, mobile tap targets and sticky-bar focus ([#71](https://github.com/mvaldes7/Well-Read/pull/71)); see "UI audit plan" below.
-- Reminder workflow security ([#72](https://github.com/mvaldes7/Well-Read/pull/72), in review): pull requests that touch the reminder sender get a syntax-only check with no reminder credentials, and credentialed connectivity checks and sends run only on scheduled runs or manual dispatches on `main`.
 - Owner review of pending AI lessons in `/review`: approve the Meiji Restoration lesson (`gen_2bf3df36d29b`) if it reads well, and reject the Louisiana Purchase test lesson (`gen_b31e9fc6253f`). Waiting on Mike.
 
 ## UI audit plan (Nov 27, 2026)
@@ -105,13 +115,13 @@ each wait for his separate OK. House rules for all three: 44px mobile hit areas 
 in `globals.css`, no new libraries, motion libraries or paid fonts, no emojis, and the gallery/bookshelf look and
 sidebar layout stay as they are. Finding IDs: H = high, M = medium, L = low.
 
-- **PR 1: mobile tap targets and sticky-bar focus** (in progress, [#71](https://github.com/mvaldes7/Well-Read/pull/71)). Findings H1-H4, L1, L6, L13.
+- **PR 1: mobile tap targets and sticky-bar focus** (Done, [#71](https://github.com/mvaldes7/Well-Read/pull/71)). Findings H1-H4, L1, L6, L13.
   - H1: 44px sidebar and top-bar controls: Menu/Close, nav links, Sign out, account link, logo.
   - H2: lesson-flow links and buttons: breadcrumbs, the back link, Dig deeper choices, Report a problem, review buttons.
   - H3: signed-in page controls: bookshelf view toggle, reading-list buttons, the daily reminder switch, dashboard card links, /learn titles and auth links.
   - H4: the sticky mobile top bar never covers focused or scrolled-to elements (scroll padding).
   - L1: touch-action and a brass tap highlight. L6: press feedback (opacity) on secondary controls. L13: breadcrumb separators stay with their crumb when they wrap.
-- **PR 2: quiz and form flow** (planned, needs Mike's OK). Findings H5, M2, M3, M4, M5, M6, M9.
+- **PR 2: quiz and form flow** (Done, this PR; approved by Mike Dec 27, 2026, relayed by Product Lead). Findings H5, M2, M3, M4, M5, M6, M9.
   - H5: focus and scroll to the score after grading, and to the first question on Retry.
   - M2: pending buttons keep their label and show a CSS spinner. M3: loading skeletons that mirror the real layout (no layout shift).
   - M4: "Try again" or "Sign in" on error states (no dead ends). M5: the quiz's own "answer every question" message with inline per-question errors.

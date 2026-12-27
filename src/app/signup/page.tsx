@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { AuthSkeleton } from "@/components/Skeletons";
 import AuthForm from "@/components/AuthForm";
 import { signUp } from "@/lib/auth/actions";
 
@@ -12,7 +13,7 @@ export default function SignupPage() {
       <div className="quiz-frame">
         <p className="eyebrow center">New member</p>
         <h1 id="signup-heading">Create account</h1>
-        <Suspense fallback={<p>Loading…</p>}>
+        <Suspense fallback={<AuthSkeleton mode="signup" />}>
           <AuthForm mode="signup" action={signUp} />
         </Suspense>
       </div>

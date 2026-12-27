@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { useFirstErrorFocus } from "./useFormFlow";
 import type { PasswordFormState } from "@/lib/auth/reset-actions";
 import { PASSWORD_MIN } from "@/lib/auth/reset.mjs";
 
@@ -37,9 +38,10 @@ function Field({ id, label, autoComplete, error }: { id: string; label: string; 
 export default function PasswordForm({ mode, action }: Props) {
   const [state, formAction, pending] = useActionState<PasswordFormState, FormData>(action, { status: "idle" });
   const fe = state.fieldErrors ?? {};
+  const formRef = useFirstErrorFocus(state);
   return (
     // key: clear the password inputs after each result.
-    <form action={formAction} className="auth-form" key={`${state.status}:${state.message ?? ""}`}>
+    <form ref={formRef} action={formAction} className="auth-form" key={`${state.status}:${state.message ?? ""}`}>
       {state.status === "error" && state.message && (
         <p role="alert" className="error">
           {state.message}
@@ -49,8 +51,8 @@ export default function PasswordForm({ mode, action }: Props) {
       <Field id="password" label="New password" autoComplete="new-password" error={fe.password} />
       <Field id="confirm" label="Confirm new password" autoComplete="new-password" error={fe.confirm} />
       <p className="muted hint">At least {PASSWORD_MIN} characters.</p>
-      <button type="submit" className="btn" disabled={pending}>
-        {pending ? "Saving…" : mode === "reset" ? "Set new password" : "Change password"}
+      <button type="submit" className="btn" disabled={pending} aria-busy={pending || undefined}>
+        {mode === "reset" ? "Set new password" : "Change password"}
       </button>
       {mode === "change" && (
         <p role="status" className="save muted">

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { DashboardSkeleton } from "@/components/Skeletons";
+import LoadError from "@/components/LoadError";
 import HomeNotice from "@/components/HomeNotice";
 import { disciplines } from "@/content";
 import { PROGRESS_ERROR, getMyProgress } from "@/lib/progress/data";
@@ -21,7 +23,7 @@ export default function Dashboard() {
         <hr className="rule" />
       </header>
       {/* Reads the session cookie, so it streams in behind Suspense (cacheComponents). */}
-      <Suspense fallback={<p className="empty-shelf muted">Loading your dashboard…</p>}>
+      <Suspense fallback={<DashboardSkeleton />}>
         <DashboardBody />
       </Suspense>
     </>
@@ -31,7 +33,7 @@ export default function Dashboard() {
 async function DashboardBody() {
   // Independent reads (each already never throws): fetch them in parallel.
   const [progress, streak] = await Promise.all([getMyProgress(), getMyStreak()]);
-  if (progress.status === "error") return <p role="alert" className="empty-shelf error">{PROGRESS_ERROR}</p>;
+  if (progress.status === "error") return <LoadError href="/">{PROGRESS_ERROR}</LoadError>;
   if (progress.status === "signedOut") {
     return (
       <p className="empty-shelf">

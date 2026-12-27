@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getDiscipline } from "@/content";
+import { BookshelfSkeleton } from "@/components/Skeletons";
+import LoadError from "@/components/LoadError";
 import BookshelfView from "@/components/BookshelfView";
 import { PROGRESS_ERROR, getMyProgress } from "@/lib/progress/data";
 
@@ -24,8 +26,16 @@ export default function BookshelfPage() {
     <Suspense
       fallback={
         <>
-          <Hero />
-          <p className="empty-shelf muted">Loading your bookshelf…</p>
+          <Hero>
+            <div className="skeleton" aria-hidden="true">
+              <div className="view-toggle">
+                <span className="skeleton-toggle">By discipline</span>
+                <span className="skeleton-toggle">Whole library</span>
+              </div>
+              <p className="toggle-note">Remembers your last choice on this device.</p>
+            </div>
+          </Hero>
+          <BookshelfSkeleton />
         </>
       }
     >
@@ -40,7 +50,7 @@ async function Shelf() {
     return (
       <>
         <Hero />
-        <p role="alert" className="empty-shelf error">{PROGRESS_ERROR}</p>
+        <LoadError href="/bookshelf">{PROGRESS_ERROR}</LoadError>
       </>
     );
   }

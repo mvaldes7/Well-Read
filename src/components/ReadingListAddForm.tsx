@@ -1,16 +1,18 @@
 "use client";
 
 import { useActionState } from "react";
+import { useFirstErrorFocus } from "./useFormFlow";
 import { addItem, type AddItemState } from "@/lib/reading-list/actions";
 import { KINDS, TITLE_MAX, URL_MAX } from "@/lib/reading-list/logic.mjs";
 
 export default function ReadingListAddForm() {
   const [state, formAction, pending] = useActionState<AddItemState, FormData>(addItem, { status: "idle" });
   const e = state.fieldErrors ?? {};
+  const formRef = useFirstErrorFocus(state);
   const v = state.status === "error" ? state.values : undefined;
   return (
     // key: a successful add remounts the form, clearing it; a failed one keeps what was typed.
-    <form key={state.nonce ?? 0} action={formAction} className="rl-form" noValidate>
+    <form ref={formRef} key={state.nonce ?? 0} action={formAction} className="rl-form" noValidate>
       <div className="rl-fields">
         <div className="rl-field rl-title">
           <label htmlFor="rl-title">Title</label>
@@ -44,6 +46,9 @@ export default function ReadingListAddForm() {
             name="url"
             type="url"
             inputMode="url"
+            autoComplete="url"
+            spellCheck={false}
+            autoCapitalize="none"
             maxLength={URL_MAX}
             placeholder="https://…"
             defaultValue={v?.url}
@@ -52,8 +57,8 @@ export default function ReadingListAddForm() {
           />
           {e.url && <p id="rl-url-err" className="field-error error">{e.url}</p>}
         </div>
-        <button type="submit" className="btn rl-add" disabled={pending}>
-          {pending ? "Adding…" : "Add"}
+        <button type="submit" className="btn rl-add" disabled={pending} aria-busy={pending || undefined}>
+          Add
         </button>
       </div>
       {state.status === "error" && state.message && !Object.keys(e).length && (
