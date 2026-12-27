@@ -29,9 +29,9 @@ export default function ForgotForm() {
         </p>
       )}
       <label htmlFor="email">Email</label>
-      <input id="email" name="email" type="email" autoComplete="email" required defaultValue={state.email ?? ""} />
-      <button type="submit" className="btn" disabled={pending}>
-        {pending ? "Please wait…" : "Send reset link"}
+      <input id="email" name="email" type="email" autoComplete="email" spellCheck={false} autoCapitalize="none" required defaultValue={state.email ?? ""} />
+      <button type="submit" className="btn" disabled={pending} aria-busy={pending || undefined}>
+        Send reset link
       </button>
     </form>
   );

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { AccountSkeleton } from "@/components/Skeletons";
+import LoadError from "@/components/LoadError";
 import AccountForm from "@/components/AccountForm";
 import LessonReminder from "@/components/LessonReminder";
 import { reminderConfig } from "@/lib/reminders/logic.mjs";
@@ -21,7 +23,7 @@ async function AccountDetails() {
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
   const email = typeof claims?.email === "string" ? claims.email : "";
-  if (!claims?.sub) return <p className="error">Your session has ended. Sign in again.</p>;
+  if (!claims?.sub) return <LoadError href="/account" signIn className="error">Your session has ended. Sign in again.</LoadError>;
   const { firstName, lastName } = namesFromMetadata(claims.user_metadata);
   const config = reminderConfig(process.env);
   const { data: reminder, error: reminderError } = await supabase.from("lesson_reminder_settings").select("enabled").eq("user_id", claims.sub).maybeSingle();
@@ -72,7 +74,7 @@ export default function AccountPage() {
       <div className="quiz-frame">
         <p className="eyebrow center">Your account</p>
         <h1 id="account-heading">Account</h1>
-        <Suspense fallback={<p className="muted">Loading…</p>}>
+        <Suspense fallback={<AccountSkeleton />}>
           <AccountDetails />
         </Suspense>
         <Suspense fallback={null}>

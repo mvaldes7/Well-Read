@@ -53,9 +53,10 @@ export default function DigDeeper({ lessonId, choices }: { lessonId: string; cho
             type="button"
             className="btn-ghost dig-choice"
             disabled={state.status === "working"}
+            aria-busy={(state.status === "working" && state.choiceId === c.id) || undefined}
             onClick={() => choose(c.id)}
           >
-            {state.status === "working" && state.choiceId === c.id ? "Writing…" : c.label}
+            {c.label}
           </button>
         ))}
       </div>

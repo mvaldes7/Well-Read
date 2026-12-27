@@ -2,6 +2,7 @@ import { getDiscipline } from "@/content";
 import { getMyProgress } from "@/lib/progress/data";
 import { digDeeperUnlocked } from "@/lib/drilldowns/gate.mjs";
 import Quiz from "./Quiz";
+import LoadError from "./LoadError";
 import type { ComponentProps } from "react";
 import { NOT_STARTED, masteryFor, nextTierText, passedInDiscipline } from "@/lib/progress/mastery.mjs";
 
@@ -19,9 +20,9 @@ export async function LessonMarker({ lessonId }: { lessonId: string }) {
 }
 
 /** Status line above a lesson's quiz: completed with best score, or best attempt so far. */
-export async function LessonStatus({ lessonId }: { lessonId: string }) {
+export async function LessonStatus({ lessonId, href = "/learn" }: { lessonId: string; href?: string }) {
   const progress = await getMyProgress();
-  if (progress.status === "error") return <p className="status muted">Your progress for this lesson couldn&apos;t be loaded.</p>;
+  if (progress.status === "error") return <LoadError href={href} className="status muted">Your progress for this lesson couldn&apos;t be loaded.</LoadError>;
   if (progress.status !== "ok") return null;
   const best = progress.lookup.get(lessonId);
   if (!best) return null;
@@ -37,11 +38,11 @@ export async function LessonStatus({ lessonId }: { lessonId: string }) {
 }
 
 /** The topic's discipline mastery tier + progress to the next tier (TSK-019). */
-export async function DisciplineMastery({ disciplineSlug }: { disciplineSlug: string }) {
+export async function DisciplineMastery({ disciplineSlug, href = "/learn" }: { disciplineSlug: string; href?: string }) {
   const discipline = getDiscipline(disciplineSlug);
   const progress = await getMyProgress();
   if (!discipline || progress.status === "signedOut") return null;
-  if (progress.status === "error") return <p className="topic-mastery muted">Your mastery for this discipline couldn&apos;t be loaded.</p>;
+  if (progress.status === "error") return <LoadError href={href} className="topic-mastery muted">Your mastery for this discipline couldn&apos;t be loaded.</LoadError>;
   const info = masteryFor(passedInDiscipline(discipline, progress.lookup));
   const n = info.passed;
   const hint = nextTierText(info);

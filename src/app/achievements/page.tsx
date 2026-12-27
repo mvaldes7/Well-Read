@@ -4,6 +4,8 @@ import { Suspense } from "react";
 import { disciplines } from "@/content";
 import { evaluateAchievements, earnedLabel, type AchievementResult } from "@/achievements/definitions.mjs";
 import { PROGRESS_ERROR, getMyProgress } from "@/lib/progress/data";
+import { AchievementsSkeleton } from "@/components/Skeletons";
+import LoadError from "@/components/LoadError";
 import MasteryCard from "@/components/MasteryCard";
 import BadgeIcon from "@/components/BadgeIcon";
 
@@ -24,7 +26,7 @@ export default function AchievementsPage() {
         <hr className="rule" />
       </header>
       {/* Reads the session cookie, so it streams in behind Suspense (cacheComponents). */}
-      <Suspense fallback={<p className="empty-shelf muted">Loading your achievements…</p>}>
+      <Suspense fallback={<AchievementsSkeleton />}>
         <Board />
       </Suspense>
     </>
@@ -33,7 +35,7 @@ export default function AchievementsPage() {
 
 async function Board() {
   const progress = await getMyProgress();
-  if (progress.status === "error") return <p role="alert" className="empty-shelf error">{PROGRESS_ERROR}</p>;
+  if (progress.status === "error") return <LoadError href="/achievements">{PROGRESS_ERROR}</LoadError>;
   if (progress.status === "signedOut") {
     return (
       <p className="empty-shelf">

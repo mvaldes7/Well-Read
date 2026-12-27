@@ -85,8 +85,8 @@ export default async function LessonPage({
           {lesson.quiz.length} questions · pass at 70%
         </p>
         <h2 id="quiz-heading">Quiz</h2>
-        <Suspense fallback={null}>
-          <LessonStatus lessonId={lesson.id} />
+        <Suspense fallback={<p className="status skeleton skeleton-status" aria-hidden="true">&nbsp;</p>}>
+          <LessonStatus lessonId={lesson.id} href={`/d/${discipline.slug}/${topic.slug}/${lesson.slug}`} />
         </Suspense>
         {/* Only question text and options reach the client; answers and explanations stay server-side. */}
         {/* Dig deeper is shown on revisit too once this user has any recorded attempt (read inside Suspense). */}

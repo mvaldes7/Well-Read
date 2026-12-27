@@ -40,7 +40,7 @@ export default async function TopicPage({ params }: PageProps<"/d/[discipline]/[
         {/* Per-user discipline mastery streams in; a sized slot keeps the list from shifting. */}
         <div className="topic-mastery-slot">
           <Suspense fallback={null}>
-            <DisciplineMastery disciplineSlug={discipline.slug} />
+            <DisciplineMastery disciplineSlug={discipline.slug} href={`/d/${discipline.slug}/${topic.slug}`} />
           </Suspense>
         </div>
       </header>

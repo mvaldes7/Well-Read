@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { AuthSkeleton } from "@/components/Skeletons";
 import AuthForm from "@/components/AuthForm";
 import { signIn } from "@/lib/auth/actions";
 
@@ -13,7 +14,7 @@ export default function LoginPage() {
         <p className="eyebrow center">Members</p>
         <h1 id="login-heading">Sign in</h1>
         {/* AuthForm reads ?next= via useSearchParams, which needs a Suspense boundary. */}
-        <Suspense fallback={<p>Loading…</p>}>
+        <Suspense fallback={<AuthSkeleton mode="signin" />}>
           <AuthForm mode="signin" action={signIn} />
         </Suspense>
         <p className="forgot">

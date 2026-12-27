@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { ProgressSkeleton } from "@/components/Skeletons";
+import LoadError from "@/components/LoadError";
 import MasteryCard from "@/components/MasteryCard";
 import { disciplines } from "@/content";
 import { evaluateAchievements } from "@/achievements/definitions.mjs";
@@ -19,7 +21,7 @@ export default function ProgressPage() {
         <p>Days are counted in Pacific time, the same as achievement dates.</p>
         <hr className="rule" />
       </header>
-      <Suspense fallback={<p className="empty-shelf muted">Loading your progress…</p>}>
+      <Suspense fallback={<ProgressSkeleton />}>
         <ProgressBody />
       </Suspense>
     </>
@@ -28,7 +30,7 @@ export default function ProgressPage() {
 
 async function ProgressBody() {
   const progress = await getMyProgress();
-  if (progress.status === "error") return <p role="alert" className="empty-shelf error">{PROGRESS_ERROR}</p>;
+  if (progress.status === "error") return <LoadError href="/progress">{PROGRESS_ERROR}</LoadError>;
   if (progress.status === "signedOut") {
     return (
       <p className="empty-shelf">

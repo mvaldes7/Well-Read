@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import DigQuiz from "@/components/DigQuiz";
+import LoadError from "@/components/LoadError";
+import { DigLessonSkeleton, DigQuizSkeleton } from "@/components/Skeletons";
 import ReportLesson from "@/components/ReportLesson";
 import { getLessonById } from "@/content";
 import { AI_GENERATED_LABEL, drilldownsEnabled } from "@/lib/drilldowns/config.mjs";
@@ -21,7 +23,7 @@ export const metadata: Metadata = { title: "Dig deeper" };
 export default function GeneratedLessonPage({ searchParams }: PageProps<"/dig">) {
   return (
     <article className="lesson narrow">
-      <Suspense fallback={<p className="muted">Loading lesson…</p>}>
+      <Suspense fallback={<DigLessonSkeleton />}>
         <GeneratedLessonBody searchParams={searchParams} />
       </Suspense>
     </article>
@@ -41,7 +43,7 @@ async function GeneratedLessonBody({ searchParams }: { searchParams: PageProps<"
       </p>
     );
   }
-  if (r.status !== "ok") return <p role="alert" className="error">This lesson is unavailable right now. Please try again later.</p>;
+  if (r.status !== "ok") return <LoadError href={`/dig?id=${encodeURIComponent(id)}`} className="error">This lesson is unavailable right now. Please try again later.</LoadError>;
   const { row } = r;
   const parent = getLessonById(row.parent_lesson_id);
   const parentHref = parent ? `/d/${parent.discipline.slug}/${parent.topic.slug}/${parent.lesson.slug}` : null;
@@ -80,7 +82,7 @@ async function GeneratedLessonBody({ searchParams }: { searchParams: PageProps<"
       </aside>
       <section aria-labelledby="quiz-heading" className="quiz-frame">
         <h2 id="quiz-heading">Quiz</h2>
-        <Suspense fallback={<p className="muted">Loading quiz…</p>}>
+        <Suspense fallback={<DigQuizSkeleton />}>
           <DigQuizSection row={row} parentHref={parentHref} parentTitle={parent?.lesson.title ?? null} />
         </Suspense>
       </section>
@@ -116,12 +118,13 @@ async function GeneratedLessonBody({ searchParams }: { searchParams: PageProps<"
 // the key is read server-side through drilldown_quiz_key() and used again only when grading. Locked until the
 // parent lesson's quiz has been submitted (pass or fail), the same rule as Dig deeper itself.
 async function DigQuizSection({ row, parentHref, parentTitle }: { row: GeneratedLessonRow; parentHref: string | null; parentTitle: string | null }) {
-  const unavailable = <p className="muted">The quiz is unavailable right now. Please try again later.</p>;
+  const digHref = `/dig?id=${encodeURIComponent(row.id)}`;
+  const unavailable = <LoadError href={digHref} className="muted">The quiz is unavailable right now. Please try again later.</LoadError>;
   const supabase = await createClient();
   if (!supabase) return unavailable;
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;
-  if (typeof userId !== "string" || !userId) return unavailable;
+  if (typeof userId !== "string" || !userId) return <LoadError href={digHref} signIn className="muted">Your session has ended. Sign in again.</LoadError>;
   const ctx = await loadDigQuiz(supabase, userId, row);
   if (ctx.status === "locked") {
     return (
