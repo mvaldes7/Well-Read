@@ -82,7 +82,7 @@ export default function Sidebar({ user, streak }: { user: ReactNode; streak: Rea
           aria-controls="sidebar-panel"
           onClick={() => setOpenOn(open ? null : pathname)}
         >
-          <span aria-hidden="true" className="menu-glyph">{open ? "✕" : "☰"}</span>
+          <span aria-hidden="true" className="menu-glyph"><NavIcon name={open ? "close" : "menu"} /></span>
           {open ? "Close" : "Menu"}
         </button>
       </div>

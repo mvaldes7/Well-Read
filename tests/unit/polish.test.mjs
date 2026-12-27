@@ -44,7 +44,7 @@ test('Sidebar: plain wrapper with a labelled <nav>, trap + conditional Esc wired
 test('sidebar hover and active styles differ in colour, background and edge', () => {
   const css = read('src/app/globals.css');
   const rule = (sel) => {
-    const m = css.match(new RegExp(`^${sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{([^}]*)\\}`, 'm'));
+    const m = css.match(new RegExp(`^\\s*${sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{([^}]*)\\}`, 'm'));
     assert.ok(m, sel);
     return Object.fromEntries(m[1].split(';').map((d) => d.split(':').map((x) => x.trim())).filter((d) => d[0]));
   };

@@ -101,7 +101,9 @@ Approved plan: `docs/plans/dig-deeper-quizzes.md`. Credit is day streaks only; m
   - Release: [#71](https://github.com/mvaldes7/Well-Read/pull/71), merged as [`9b6bac3`](https://github.com/mvaldes7/Well-Read/commit/9b6bac394b09372c70f7a310e466e1b42d2dcbaa); Vercel production deployment [dpl_CLhvkREV6fe951RyMSQQSLpaLFtR](https://well-read-9lbzzclp0-michaelvaldes07-8585.vercel.app) Ready Nov 27, 2026, 12:03 PM PT. Verbatim merge approval not recorded here.
 - Reminder workflow security ([#72](https://github.com/mvaldes7/Well-Read/pull/72), Done): pull requests that touch the reminder sender get a syntax-only check with no reminder credentials, and credentialed connectivity checks and sends run only on scheduled runs or manual dispatches on `main`.
   - Release: [#72](https://github.com/mvaldes7/Well-Read/pull/72), merged as [`4091c00`](https://github.com/mvaldes7/Well-Read/commit/4091c00d1de08178a3ca5500300fbb3983ae5d94); Vercel production deployment [dpl_AMV1dgLLWVJPJMcAzVj6fRgF94AH](https://well-read-inybpdnr7-michaelvaldes07-8585.vercel.app) Ready Dec 10, 2026, 7:39 AM PT. Verbatim merge approval not recorded here.
-- **UI PR 2: quiz and form flow** (Done, this PR): H5, M2, M3, M4, M5, M6, M9; see "UI audit plan" below. Mike: "But yeah have @Builder do that work for well read" (Dec 27, 2026, relayed by Product Lead).
+- **UI PR 2: quiz and form flow** (Done, [#75](https://github.com/mvaldes7/Well-Read/pull/75)): H5, M2, M3, M4, M5, M6, M9; see "UI audit plan" below. Mike: "But yeah have @Builder do that work for well read" (Dec 27, 2026, relayed by Product Lead).
+  - Release: [#75](https://github.com/mvaldes7/Well-Read/pull/75), merged as [`01efb15`](https://github.com/mvaldes7/Well-Read/commit/01efb15b912fc3a97bafa96fd4b719e6029f69a5); Vercel production deployment [dpl_DEFcPKnhnxJoBtUNKXvmz8BBEyX9](https://well-read-7pikszyc4-michaelvaldes07-8585.vercel.app) Ready Dec 27, 2026, 2:17 AM PT. Merge approval, Mike: "Approve squash-merge of Well-Read PR #75 at commit 96c2dca394fedf1fd278985e403a8aed2b6b21ae (auto-deploys to Vercel production)" (relayed by Product Lead).
+- **UI PR 3: accessibility and polish** (Done, this PR): M1, M7, M8 (option A), L2, L3, L4, L5, L7, L8, L9, L10, L11, L12; see "UI audit plan" below. Mike: "But yeah have @Builder do that work for well read" (Dec 27, 2026, relayed by Product Lead).
 
 ## In progress
 
@@ -121,12 +123,12 @@ sidebar layout stay as they are. Finding IDs: H = high, M = medium, L = low.
   - H3: signed-in page controls: bookshelf view toggle, reading-list buttons, the daily reminder switch, dashboard card links, /learn titles and auth links.
   - H4: the sticky mobile top bar never covers focused or scrolled-to elements (scroll padding).
   - L1: touch-action and a brass tap highlight. L6: press feedback (opacity) on secondary controls. L13: breadcrumb separators stay with their crumb when they wrap.
-- **PR 2: quiz and form flow** (Done, this PR; approved by Mike Dec 27, 2026, relayed by Product Lead). Findings H5, M2, M3, M4, M5, M6, M9.
+- **PR 2: quiz and form flow** (Done, [#75](https://github.com/mvaldes7/Well-Read/pull/75); approved by Mike Dec 27, 2026, relayed by Product Lead). Findings H5, M2, M3, M4, M5, M6, M9.
   - H5: focus and scroll to the score after grading, and to the first question on Retry.
   - M2: pending buttons keep their label and show a CSS spinner. M3: loading skeletons that mirror the real layout (no layout shift).
   - M4: "Try again" or "Sign in" on error states (no dead ends). M5: the quiz's own "answer every question" message with inline per-question errors.
   - M6: focus the first field error on submit. M9: report-form polish (focus, styling, Cmd/Ctrl+Enter) and spellcheck/autocapitalize off on email and URL inputs.
-- **PR 3: accessibility and polish** (planned, needs Mike's OK). Findings M1, M7, M8 (option A), L2, L3, L4, L5, L7, L8, L9, L10, L11, L12.
+- **PR 3: accessibility and polish** (Done, this PR; approved by Mike Dec 27, 2026, relayed by Product Lead). Findings M1, M7, M8 (option A), L2, L3, L4, L5, L7, L8, L9, L10, L11, L12.
   - M1: "Skip to content" link. M7: input and ghost-button borders at 3:1 or better. M8 (A): dark-mode theme-color matches the header.
   - L2: tabular numbers. L3: balanced heading wraps. L4: font smoothing. L5: hover styles only on devices that hover. L7: SVG icons instead of text glyphs (☰ ✕ ↗).
   - L8: undefined `--rule` token. L9: shelf overflow. L10: delete dialog scrolls on small screens. L11: `100dvh`. L12: streak stat label for screen readers.
