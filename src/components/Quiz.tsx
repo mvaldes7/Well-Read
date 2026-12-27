@@ -8,6 +8,7 @@ import type { PublicQuestion } from "@/lib/quiz/public.mjs";
 import { unansweredQuestions } from "@/lib/ui/form-flow.mjs";
 import { useQuizFocus } from "./useFormFlow";
 import DigDeeper, { type DigDeeperOption } from "./DigDeeper";
+import NavIcon from "./NavIcon";
 
 export type { PublicQuestion };
 
@@ -91,7 +92,7 @@ function QuizAttempt({ lessonId, questions, digDeeper, unlocked, retry, onRetry 
               </p>
               <p className={r.correct ? "right" : "wrong"}>
                 Your answer: {questions[i]?.options[r.chosenIndex]}{" "}
-                <span aria-hidden="true">{r.correct ? "✓" : "✗"}</span>
+                <NavIcon name={r.correct ? "check" : "close"} className="quiz-answer-icon" />
                 <span className="visually-hidden">{r.correct ? "(correct)" : "(incorrect)"}</span>
               </p>
               {!r.correct && <p>Correct answer: {questions[i]?.options[r.correctIndex]}</p>}

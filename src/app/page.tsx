@@ -124,9 +124,12 @@ function StreakStat({ value, label }: { value: number | null; label: string }) {
   }
   return (
     <li className="stat">
-      <span className="stat-value" aria-label={daysLabel(value)}>
-        {value}
-        <small>d</small>
+      <span className="stat-value">
+        <span aria-hidden="true">
+          {value}
+          <small>d</small>
+        </span>
+        <span className="visually-hidden">{daysLabel(value)}</span>
       </span>
       <span className="stat-label">{label}</span>
     </li>

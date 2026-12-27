@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import NavIcon from "@/components/NavIcon";
 import { LessonStatus, QuizWithProgress } from "@/components/Progress";
 import Quiz from "@/components/Quiz";
 import { disciplines, getDiscipline, getLesson, getTopic } from "@/content";
@@ -111,7 +112,7 @@ export default async function LessonPage({
                     {s.title}
                     <span aria-hidden="true" className="ext">
                       {" "}
-                      ↗
+                      <NavIcon name="external" />
                     </span>
                     <span className="visually-hidden"> (opens in a new tab)</span>
                   </a>
