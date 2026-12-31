@@ -13,6 +13,8 @@ If this file, another doc, the code, or the applied database disagree, the code 
 history (`list_migrations`) win. `supabase/README.md`, `docs/architecture.md` and `docs/lesson-reminders.md` can
 lag. Do not apply a migration just because a README lists it as unapplied.
 
+Before any UI work, read DESIGN.md and apply the web-interface-guidelines and make-interfaces-feel-better skills; note both in the PR body.
+
 ## 1. What Well-Read is
 
 - A personal learning web app with one owner (Mike). Production: https://well-read-learn.vercel.app.
@@ -162,24 +164,7 @@ and in `tests/unit/content.test.mjs`.
 
 ## 6. Design rules
 
-- **Visual system:** design "C2" in plain CSS (`src/app/globals.css`). Use the existing CSS custom properties
-  (charcoal `--char` #232326, brass/gold `--brass` #a8915f, ink, paper) and the dark-mode overrides.
-  - No Tailwind, CSS frameworks or web fonts.
-  - Discipline colors come from tokens in `src/content/colors.mjs`, mapped only in CSS.
-- **Icon:** the flat charcoal-and-gold book-spines mark (option B, polished Nov 11, 2026), with the same art at
-  every size. Do not introduce realistic, ornate or bright-color icon styles, or a separate simplified tab
-  icon. Sources are in `docs/design/icons/`.
-- **Phone first:** 390px is the target width, with a 600px breakpoint. Touch targets are at least 44px.
-  Check layouts at 375px.
-- **Accessibility:**
-  - Semantic elements and labels on every control.
-  - Focus always visible (gold rings).
-  - Keyboard support for menus and dialogs.
-  - Motion off under `prefers-reduced-motion`.
-  - Text contrast of at least 4.5:1.
-- **Emoji:** use SVG icons in the UI, not emoji glyphs (see the badge icons in `src/achievements/icons.mjs`).
-- **Public files:** add them to the public-path allowlist explicitly (`PUBLIC_PATHS` in `src/lib/auth/logic.mjs`
-  and the proxy matcher). A file extension does not make a path public.
+See [DESIGN.md](DESIGN.md) for the design rules.
 
 ## 7. Security and privacy
 
