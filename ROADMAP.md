@@ -159,6 +159,17 @@ Most findings are mobile-first. These are the ones that also show up, or only sh
 - Disable public sign-ups (AC-7), only with Mike's approval **(status unclear; an Oct 10 check found sign-ups already off)**.
 - Repair the Supabase migration history: several migrations were applied with versions that differ from their repo filenames (see `supabase/README.md`).
 
+- **TSK-023: Bookshelf hover interaction inspired by freeuni.tech** (Planned). Mike, on how the books behave on hover at [freeuni.tech](https://www.freeuni.tech/): "just put it in the roadmap for now" (Dec 30, 2026, relayed by Product Lead). Not built yet. Related: TSK-024.
+  - freeuni.tech renders its shelf in WebGL with three.js (`shelf.js`) on a keyboard-accessible canvas that supports arrow keys, Enter, and drag-to-scroll. Confirmed by reading the public page and its scripts on Dec 30, 2026.
+  - First look at a lightweight CSS 3D tilt or pull-out effect on the existing books, rendered by `BookSpine` in `src/components/BookshelfView.tsx`, before adding three.js.
+  - Keyboard focus should behave the same as hover. Include a touch fallback and respect `prefers-reduced-motion`.
+  - When building it, apply the web-interface-guidelines and make-interfaces-feel-better skills. House rules apply: no new motion libraries without approval, 44px mobile hit areas, light theme only.
+- **TSK-024: Flip open a bookshelf book to show its lessons** (Planned). Mike: "I also kind of like the idea of clicking the book flips to a page with all the lessons, but maybe we keep an option using a button which would allow the user to still navigate to the current page setup we have?" (Dec 30, 2026, relayed by Product Lead). Not built yet. Related: TSK-023.
+  - Clicking a book (`BookSpine` in `src/components/BookshelfView.tsx`) flips it open to show a list of all its lessons. Each lesson links to its existing page, `/d/[discipline]/[topic]/[lesson]`.
+  - Include a clear button, such as "Open full page", that goes to the current book page, `/d/[discipline]/[topic]` (`src/app/d/[discipline]/[topic]/page.tsx`), so that route keeps working.
+  - The flipped view must work with a keyboard and screen readers. Enter opens it, Escape closes it, focus moves into the view when it opens, and focus returns to the book when it closes.
+  - With reduced motion (`prefers-reduced-motion`), use a simple fade instead of the flip.
+
 ## Decided against
 
 - Realistic, ornate or bright-color icon concepts (Nov 11); the simplified 16/32 px tab icon (Nov 11).
