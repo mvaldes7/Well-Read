@@ -110,7 +110,7 @@ Approved plan: `docs/plans/dig-deeper-quizzes.md`. Credit is day streaks only; m
 
 ### Design documentation (Dec 30, 2026)
 
-- **TSK-025: Add DESIGN.md** (Done, this PR): documents Well-Read's current C2 visual system from the CSS and code, moves the design rules from `instructions.md` into `DESIGN.md`, and points `AGENTS.md`, `CLAUDE.md`, and `instructions.md` to it. A visual reference from Refero Styles has not been chosen; that is Mike's decision. Docs only.
+- **TSK-025: Add DESIGN.md** (Done, this PR): documents Well-Read's current C2 visual system from the CSS and code, moves the design rules from `instructions.md` into `DESIGN.md`, and points `AGENTS.md`, `CLAUDE.md`, and `instructions.md` to it. Visual reference recorded in `DESIGN.md`: the current charcoal, brass and parchment system (no outside reference) (Dec 30, 2026). Docs only.
 
 ## In progress
 
