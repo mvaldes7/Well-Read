@@ -3,6 +3,8 @@
 Read `instructions.md` before any work in this repo; it is the source of truth for contributors and AI tools.
 If anything here conflicts with it, `instructions.md` wins.
 
+Before any UI work, read DESIGN.md and apply the web-interface-guidelines and make-interfaces-feel-better skills; note both in the PR body.
+
 ## After a work item ships: roadmap and deploy log
 
 Follow this checklist whenever a work item (feature, bug fix or audit finding) is built, merged or deployed, so the records stay current for the next agent.

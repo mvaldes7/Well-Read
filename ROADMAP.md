@@ -95,7 +95,7 @@ Approved plan: `docs/plans/dig-deeper-quizzes.md`. Credit is day streaks only; m
 - **Single-PR roadmap and deploy-log workflow** (Done, [#74](https://github.com/mvaldes7/Well-Read/pull/74)): updates the "After a work item ships: roadmap and deploy log" checklist in `AGENTS.md`. Completed items are marked Done directly in the feature PR's `ROADMAP.md`, instead of "in review" followed by a second PR, so merging syncs Plane to Done. Release-log entries are folded into the next regular PR instead of a standalone docs-only PR after every release, and no second follow-up PR is opened just to flip statuses or log a release. Mike: "just go ahead and create a PR to update all the projects now" (Dec 19, 2026, relayed by Product Lead). Docs only.
   - Release: [#74](https://github.com/mvaldes7/Well-Read/pull/74), merged as [`c8173e8`](https://github.com/mvaldes7/Well-Read/commit/c8173e8e476709f6022957a026bc457ec6c2e826); Vercel production deployment [dpl_34GZuesyZFSGBfS4MBFdC4Y6Cjq5](https://well-read-qr149vphl-michaelvaldes07-8585.vercel.app) Ready Dec 19, 2026, 11:40 PM PT. Verbatim merge approval not recorded here.
 
-### UI audit, security and reminders (Nov 27 - Dec 27, 2026)
+### UI audit, security and reminders (Nov 27 - Dec 30, 2026)
 
 - **UI PR 1: mobile tap targets and sticky-bar focus** (Done, [#71](https://github.com/mvaldes7/Well-Read/pull/71)): H1-H4, L1, L6, L13; see "UI audit plan" below.
   - Release: [#71](https://github.com/mvaldes7/Well-Read/pull/71), merged as [`9b6bac3`](https://github.com/mvaldes7/Well-Read/commit/9b6bac394b09372c70f7a310e466e1b42d2dcbaa); Vercel production deployment [dpl_CLhvkREV6fe951RyMSQQSLpaLFtR](https://well-read-9lbzzclp0-michaelvaldes07-8585.vercel.app) Ready Nov 27, 2026, 12:03 PM PT. Verbatim merge approval not recorded here.
@@ -103,7 +103,14 @@ Approved plan: `docs/plans/dig-deeper-quizzes.md`. Credit is day streaks only; m
   - Release: [#72](https://github.com/mvaldes7/Well-Read/pull/72), merged as [`4091c00`](https://github.com/mvaldes7/Well-Read/commit/4091c00d1de08178a3ca5500300fbb3983ae5d94); Vercel production deployment [dpl_AMV1dgLLWVJPJMcAzVj6fRgF94AH](https://well-read-inybpdnr7-michaelvaldes07-8585.vercel.app) Ready Dec 10, 2026, 7:39 AM PT. Verbatim merge approval not recorded here.
 - **UI PR 2: quiz and form flow** (Done, [#75](https://github.com/mvaldes7/Well-Read/pull/75)): H5, M2, M3, M4, M5, M6, M9; see "UI audit plan" below. Mike: "But yeah have @Builder do that work for well read" (Dec 27, 2026, relayed by Product Lead).
   - Release: [#75](https://github.com/mvaldes7/Well-Read/pull/75), merged as [`01efb15`](https://github.com/mvaldes7/Well-Read/commit/01efb15b912fc3a97bafa96fd4b719e6029f69a5); Vercel production deployment [dpl_DEFcPKnhnxJoBtUNKXvmz8BBEyX9](https://well-read-7pikszyc4-michaelvaldes07-8585.vercel.app) Ready Dec 27, 2026, 2:17 AM PT. Merge approval, Mike: "Approve squash-merge of Well-Read PR #75 at commit 96c2dca394fedf1fd278985e403a8aed2b6b21ae (auto-deploys to Vercel production)" (relayed by Product Lead).
-- **UI PR 3: accessibility and polish** (Done, this PR): M1, M7, M8 (option A), L2, L3, L4, L5, L7, L8, L9, L10, L11, L12; see "UI audit plan" below. Mike: "But yeah have @Builder do that work for well read" (Dec 27, 2026, relayed by Product Lead).
+- **UI PR 3: accessibility and polish** (Done, [#76](https://github.com/mvaldes7/Well-Read/pull/76)): M1, M7, M8 (option A), L2, L3, L4, L5, L7, L8, L9, L10, L11, L12; see "UI audit plan" below. Mike: "But yeah have @Builder do that work for well read" (Dec 27, 2026, relayed by Product Lead).
+  - Release: [#76](https://github.com/mvaldes7/Well-Read/pull/76), merged as [`7ce8810`](https://github.com/mvaldes7/Well-Read/commit/7ce881085aefee0ff53eb5bf2ab29ca8ad4a3f89); [Vercel production deployment](https://well-read-fcoqeeuw9-michaelvaldes07-8585.vercel.app) Ready Dec 27, 2026, 2:20 AM PT. Verbatim merge approval not recorded here.
+- Bookshelf hover and book flip interactions planned as TSK-023 and TSK-024 ([#77](https://github.com/mvaldes7/Well-Read/pull/77), Done); the interactions themselves remain planned. Docs only.
+  - Release: [#77](https://github.com/mvaldes7/Well-Read/pull/77), merged as [`7482a1b`](https://github.com/mvaldes7/Well-Read/commit/7482a1b68ce1f88e804efb86b00bee9feecc3282); [Vercel production deployment](https://well-read-k79k9r2jq-michaelvaldes07-8585.vercel.app) Ready Dec 30, 2026, 5:17 PM PT. Verbatim merge approval not recorded here.
+
+### Design documentation (Dec 30, 2026)
+
+- **TSK-025: Add DESIGN.md** (Done, this PR): documents Well-Read's current C2 visual system from the CSS and code, moves the design rules from `instructions.md` into `DESIGN.md`, and points `AGENTS.md`, `CLAUDE.md`, and `instructions.md` to it. A visual reference from Refero Styles has not been chosen; that is Mike's decision. Docs only.
 
 ## In progress
 
@@ -128,7 +135,7 @@ sidebar layout stay as they are. Finding IDs: H = high, M = medium, L = low.
   - M2: pending buttons keep their label and show a CSS spinner. M3: loading skeletons that mirror the real layout (no layout shift).
   - M4: "Try again" or "Sign in" on error states (no dead ends). M5: the quiz's own "answer every question" message with inline per-question errors.
   - M6: focus the first field error on submit. M9: report-form polish (focus, styling, Cmd/Ctrl+Enter) and spellcheck/autocapitalize off on email and URL inputs.
-- **PR 3: accessibility and polish** (Done, this PR; approved by Mike Dec 27, 2026, relayed by Product Lead). Findings M1, M7, M8 (option A), L2, L3, L4, L5, L7, L8, L9, L10, L11, L12.
+- **PR 3: accessibility and polish** (Done, [#76](https://github.com/mvaldes7/Well-Read/pull/76); approved by Mike Dec 27, 2026, relayed by Product Lead). Findings M1, M7, M8 (option A), L2, L3, L4, L5, L7, L8, L9, L10, L11, L12.
   - M1: "Skip to content" link. M7: input and ghost-button borders at 3:1 or better. M8 (A): dark-mode theme-color matches the header.
   - L2: tabular numbers. L3: balanced heading wraps. L4: font smoothing. L5: hover styles only on devices that hover. L7: SVG icons instead of text glyphs (☰ ✕ ↗).
   - L8: undefined `--rule` token. L9: shelf overflow. L10: delete dialog scrolls on small screens. L11: `100dvh`. L12: streak stat label for screen readers.
