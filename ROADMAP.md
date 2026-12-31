@@ -177,6 +177,14 @@ Most findings are mobile-first. These are the ones that also show up, or only sh
   - The flipped view must work with a keyboard and screen readers. Enter opens it, Escape closes it, focus moves into the view when it opens, and focus returns to the book when it closes.
   - With reduced motion (`prefers-reduced-motion`), use a simple fade instead of the flip.
 
+### Design fixes from DESIGN.md (Dec 30, 2026)
+
+- **TSK-026: Define consistent type, spacing and radius scales** (Planned). `src/app/globals.css` has no type, spacing or radius scale. Components set their own font sizes, including fractional values such as 9.5, 10.5, 12.5 and 14.5px; gaps include 3, 4, 8, 10, 12, 14 and 16px. Most radii are 2px, with other values such as 1, 4 and 999px. Define shared scales while keeping the gallery look. See `DESIGN.md`. Mike: "curb watch should remain light only. Add all other feedback as roadmap fixes" (Dec 30, 2026, relayed by Product Lead).
+
+- **TSK-027: Replace hard-coded colors with color tokens** (Planned). The opening comment of `src/app/globals.css` says all colors are tokens, but the stylesheet contains literal colors: logo and light primary button text `#f3efe6`, primary button hover `#3a3a3f`, sidebar streak numbers `#e2cb93` (the value of `--brass-hi`), mobile menu border `#6a665e`, destructive button hover `#7f1616`, and gradients on bookshelf display cases. Replace them with tokens or correct the comment, giving theme-dependent colors a dark-theme value. See `DESIGN.md`. Mike: "curb watch should remain light only. Add all other feedback as roadmap fixes" (Dec 30, 2026, relayed by Product Lead).
+
+- **TSK-028: Fix dark-theme contrast gaps in controls** (Planned). Well-Read already has a dark theme, but two controls are not handled well in it. In dark mode, the delete confirmation button `.rl-confirm-delete` shows white text on `--error` (`#f08a8a`), about 2.41:1, until hovered. The mobile `.menu-toggle` border is a fixed `#6a665e`, about 2.08:1 on the dark header `#38363e` (and about 2.74:1 on the light header `#232326`). Use theme-aware colors so the button text reaches 4.5:1 and the control border reaches 3:1 in both themes. See `DESIGN.md`. Mike: "curb watch should remain light only. Add all other feedback as roadmap fixes" (Dec 30, 2026, relayed by Product Lead).
+
 ## Decided against
 
 - Realistic, ornate or bright-color icon concepts (Nov 11); the simplified 16/32 px tab icon (Nov 11).
