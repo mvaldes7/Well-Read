@@ -270,3 +270,14 @@ the base colors in [`src/app/globals.css`](src/app/globals.css), ignoring gradie
 - Control borders are not consistent: review-action ghost buttons use `--line` (about 1.51:1 on light `--paper`), reading-list buttons use `--edge` (about 1.27:1 on light `--option`), and the mobile menu toggle uses `#6a665e` (about 2.74:1 on the light-theme header and 2.08:1 on the dark-theme header).
 - [`docs/product-brief.md`](docs/product-brief.md) still describes a simplified 16/32px tab icon, which was later replaced so the same artwork is used at every size. [`docs/runbook.md`](docs/runbook.md) lists only six discipline color tokens and omits `teal`.
 - The planned TSK-024 entry in [`ROADMAP.md`](ROADMAP.md) proposes a simple fade under reduced motion. The current rule is no motion under reduced motion.
+
+## External references
+
+Refero Styles suggestions from Researcher, relayed by Product Lead, Dec 30, 2026. These are candidates waiting for Mike's pick. Use them only as visual references; don't copy tokens, values or other details from them.
+
+No close match was found.
+
+- A-WARE: https://styles.refero.design/style/5681f7b6-c665-44b8-a065-da7180133149 (weak match)
+- Medium: https://styles.refero.design/style/9c92c3d1-a2fe-4a27-a324-826b19501774 (runner-up)
+
+The app's own charcoal and brass look stays the reference.
